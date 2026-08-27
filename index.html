@@ -4,134 +4,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yun Li - Personal Homepage</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Yun Li's research homepage: multimodal learning, 3D vision, vision-language-action models, publications, and research collaborations.">
+    <title>Yun Li | Multimodal Learning, 3D Vision, and VLA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2563eb;
-            --secondary-color: #64748b;
-            --accent-color: #f59e0b;
-            --text-dark: #1e293b;
-            --text-light: #374151;
-            --bg-light: #f8fafc;
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --ink: #111111;
+            --body: #333333;
+            --muted: #6b6b6b;
+            --paper: #ffffff;
+            --surface: #ffffff;
+            --line: #d8d8d8;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
+            background: var(--paper);
+            color: var(--ink);
             font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: #ffffff;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
         }
 
         .container {
-            max-width: 1200px;
+            width: min(1320px, calc(100% - 72px));
             margin: 0 auto;
-            padding: 0 20px;
         }
 
-        /* Header */
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 0; /* Reduced padding */
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
-            opacity: 0.3;
+            background: var(--surface);
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--line);
+            padding: 48px 0 44px;
         }
 
         .header-content {
-            position: relative;
-            z-index: 1;
-            display: flex;
+            display: grid;
+            grid-template-columns: 184px minmax(0, 1fr);
             align-items: center;
-            gap: 30px; /* Reduced gap */
+            gap: 48px;
         }
 
         .profile-image {
-            width: 160px; /* Reduced size */
-            height: 160px; /* Reduced size */
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.3);
+            width: 184px;
+            height: 214px;
             object-fit: cover;
-            box-shadow: var(--shadow);
+            object-position: center;
+            border: 1px solid var(--line);
+            border-radius: 3px;
         }
 
         .header-text h1 {
-            font-size: 2.8rem; /* Slightly reduced */
-            font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 7px;
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.08;
         }
 
         .header-text .subtitle {
-            font-size: 1.1rem; /* Slightly reduced */
-            opacity: 0.9;
-            margin-bottom: 15px;
-        }
-        
-        .header-text .motto {
-            font-family: 'Times New Roman', Times, serif;
-            font-style: italic;
-            font-size: 1.2rem;
-            opacity: 0.9;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            color: var(--body);
+            font-size: 16px;
+            line-height: 1.55;
         }
 
         .contact-info {
             display: flex;
-            gap: 15px; /* Reduced gap */
             flex-wrap: wrap;
+            gap: 8px 22px;
         }
 
         .contact-info a {
-            color: white;
-            text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 14px; /* Reduced padding */
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            transition: all 0.3s ease;
+            gap: 7px;
+            border-bottom: 1px solid transparent;
+            color: var(--body);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: border-color 160ms ease, color 160ms ease;
         }
 
         .contact-info a:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
+            border-color: var(--ink);
+            color: var(--ink);
         }
 
-        /* Navigation */
+        .contact-info i {
+            width: 15px;
+            color: var(--ink);
+            text-align: center;
+        }
+
         .nav {
-            background: white;
-            box-shadow: var(--shadow);
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.96);
         }
 
         .nav-content {
             display: flex;
-            justify-content: center;
-            padding: 12px 0; /* Reduced padding */
+            justify-content: flex-end;
         }
 
         .nav-links {
@@ -141,300 +133,381 @@
         }
 
         .nav-links a {
+            display: block;
+            padding: 13px 0 11px;
+            border-bottom: 2px solid transparent;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
             text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            padding: 8px 18px; /* Adjusted padding */
-            border-radius: 20px;
-            transition: all 0.3s ease;
+            text-transform: uppercase;
+            transition: border-color 160ms ease, color 160ms ease;
         }
 
         .nav-links a:hover {
-            background: var(--bg-light);
-            color: var(--primary-color);
+            border-color: var(--ink);
+            color: var(--ink);
         }
 
-        /* Main Content */
         .main-content {
-            padding: 30px 0; /* Reduced padding */
+            padding: 8px 0 26px;
         }
 
         .section {
-            margin-bottom: 40px; /* Reduced margin */
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            column-gap: 64px;
+            padding: 52px 0;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 48px;
         }
 
         .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 25px; /* Reduced margin */
-            color: var(--text-dark);
             position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px; /* Reduced distance */
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--primary-color);
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about-content {
-            max-width: 1000px;
-            margin: 0 auto;
+            align-self: start;
+            padding-top: 13px;
+            border-top: 1px solid var(--ink);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.3;
         }
 
         .about-text {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-light);
+            max-width: 940px;
+            color: var(--body);
+            font-size: 16px;
+            line-height: 1.75;
         }
 
         .about-text p {
-            margin-bottom: 1rem;
+            max-width: 880px;
+            margin-bottom: 16px;
         }
+
         .about-text p:last-child {
             margin-bottom: 0;
         }
 
-        .about-text a {
-            color: var(--primary-color);
-            text-decoration: none;
+        .about-text .about-lead {
+            max-width: 920px;
+            color: var(--ink);
+            font-size: 20px;
             font-weight: 500;
-            transition: color 0.3s ease;
+            line-height: 1.55;
         }
 
-        .about-text a:hover {
-            color: var(--accent-color);
-            text-decoration: underline;
+        .about-text a,
+        .pub-title a {
+            text-decoration-color: #8f8f8f !important;
+            text-decoration-thickness: 1px !important;
+            text-underline-offset: 3px;
         }
 
-        /* Experience Section */
-        .experience-container {
-            max-width: 1000px;
-            margin: 0 auto;
+        .about-text a {
+            color: var(--ink);
+            font-weight: 500;
+            text-decoration-line: underline;
+        }
+
+        .about-text a:hover,
+        .pub-title a:hover {
+            color: var(--muted);
         }
 
         .experience-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-light);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 24px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
         }
 
         .experience-item:first-child {
             padding-top: 0;
+            border-top: 0;
         }
 
         .experience-item:last-child {
-            border-bottom: 0;
             padding-bottom: 0;
         }
 
         .experience-item h3 {
-            color: var(--text-dark);
-            font-size: 1.05rem;
+            font-size: 17px;
             font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .experience-role,
+        .experience-date {
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .experience-role {
-            margin-top: 3px;
-            color: var(--secondary-color);
-            font-size: 0.9rem;
+            margin-top: 2px;
         }
 
         .experience-date {
+            padding-top: 2px;
             white-space: nowrap;
-            font-size: 0.95rem;
         }
 
-        /* Publications */
         .publication {
-            background: white;
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            display: flex;
-            gap: 15px; /* Reduced gap */
-            align-items: flex-start;
+            grid-column: 2;
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 36px;
+            padding: 0 0 36px;
         }
 
-        .publication:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.1);
+        .publication + .publication {
+            padding-top: 36px;
+            border-top: 1px solid var(--line);
+        }
+
+        .publication:last-child {
+            padding-bottom: 0;
         }
 
         .pub-image {
-            flex-shrink: 0;
-            width: 200px; /* Reduced width */
+            display: flex;
+            width: 280px;
+            height: 172px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            background: var(--surface);
         }
 
         .pub-image img {
             width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            object-fit: contain;
         }
 
         .pub-content {
-            flex: 1;
             min-width: 0;
         }
 
         .pub-header {
             display: flex;
-            justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 10px;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 9px;
         }
 
         .pub-title {
-            font-size: 1.1rem;
+            margin-bottom: 6px;
+            font-size: 19px;
             font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 5px;
-            line-height: 1.3;
+            line-height: 1.25;
+        }
+
+        .pub-title a {
+            text-decoration-line: underline !important;
         }
 
         .pub-venue {
-            background: var(--primary-color);
-            color: white;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            white-space: nowrap;
             flex-shrink: 0;
+            padding: 3px 7px;
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-transform: uppercase;
         }
 
         .pub-authors {
-            color: var(--text-light);
-            margin-bottom: 10px;
-            font-size: 0.9rem;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .pub-authors strong {
+            color: var(--ink);
         }
 
         .pub-description {
-            color: var(--text-light);
-            line-height: 1.5;
-            margin-bottom: 12px; /* Reduced margin */
-            font-size: 0.95rem;
+            margin-bottom: 13px;
+            color: var(--body);
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         .pub-links {
             display: flex;
-            gap: 10px; /* Reduced gap */
             flex-wrap: wrap;
+            gap: 8px 18px;
         }
 
         .pub-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px; /* Reduced gap */
-            padding: 6px 14px; /* Reduced padding */
-            background: var(--bg-light);
-            color: var(--primary-color);
+            gap: 6px;
+            border-bottom: 1px solid var(--ink);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.7;
             text-decoration: none;
-            border-radius: 20px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            transition: color 160ms ease;
         }
 
         .pub-link:hover {
-            background: var(--primary-color);
-            color: white;
+            color: var(--muted);
         }
-        
-        /* Awards Section */
-        .awards-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-        }
+
         .awards-list {
             list-style: none;
-            padding: 0;
-            display: inline-block;
-            text-align: left;
-            font-size: 1rem;
-            color: var(--text-light);
         }
+
         .awards-list li {
-            margin-bottom: 12px;
+            position: relative;
+            padding: 10px 0 10px 20px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 13px;
         }
-        .awards-list li:last-child {
-            margin-bottom: 0;
+
+        .awards-list li:first-child {
+            padding-top: 0;
+            border-top: 0;
         }
+
+        .awards-list li::before {
+            position: absolute;
+            left: 0;
+            color: var(--ink);
+            content: '—';
+        }
+
         .awards-list strong {
-            color: var(--text-dark);
+            color: var(--ink);
+            font-weight: 500;
         }
 
-
-        /* Footer */
         .footer {
-            background: var(--text-dark);
-            color: white;
-            text-align: center;
-            padding: 30px 0; /* Reduced padding */
+            padding: 24px 0 34px;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: right;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 800px) {
+            .container {
+                width: min(100% - 32px, 680px);
+            }
+
+            .header {
+                padding: 36px 0 32px;
+            }
+
             .header-content {
-                flex-direction: column;
-                text-align: center;
+                grid-template-columns: 130px minmax(0, 1fr);
+                gap: 26px;
+            }
+
+            .profile-image {
+                width: 130px;
+                height: 158px;
             }
 
             .header-text h1 {
-                font-size: 2rem;
+                font-size: 42px;
             }
 
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .contact-info {
-                justify-content: center;
-            }
-
-            .experience-item {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 4px;
+            .section {
+                grid-template-columns: 1fr;
+                row-gap: 26px;
+                padding: 38px 0;
             }
 
             .publication {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
+                grid-column: 1;
+                grid-template-columns: 190px minmax(0, 1fr);
+                gap: 20px;
             }
+
+            .pub-image {
+                width: 190px;
+                height: 132px;
+            }
+
             .pub-header {
-                flex-direction: column;
-                align-items: center;
+                display: block;
             }
-            .pub-links {
-                justify-content: center;
+
+            .pub-venue {
+                display: inline-block;
+                margin-top: 7px;
             }
         }
 
-        /* Hidden class for language switching */
-        .hidden {
-            display: none;
-        }
+        @media (max-width: 560px) {
+            .header-content {
+                grid-template-columns: 92px minmax(0, 1fr);
+                align-items: start;
+                gap: 18px;
+            }
 
+            .profile-image {
+                width: 92px;
+                height: 112px;
+            }
+
+            .header-text h1 {
+                font-size: 36px;
+            }
+
+            .header-text .subtitle {
+                font-size: 13px;
+            }
+
+            .contact-info a:first-child {
+                overflow-wrap: anywhere;
+            }
+
+            .nav-content {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .nav-links {
+                gap: 22px;
+            }
+
+            .nav-links a {
+                white-space: nowrap;
+            }
+
+            .publication {
+                grid-column: 1;
+                grid-template-columns: 1fr;
+            }
+
+            .pub-image {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 3px;
+            }
+
+            .about-text .about-lead {
+                font-size: 19px;
+            }
+
+            .experience-date {
+                white-space: normal;
+            }
+        }
     </style>
 </head>
 
@@ -449,10 +522,8 @@
                 <div class="header-text">
                     <h1>Yun Li</h1>
                     <p class="subtitle">
-                        Master's Student, Electronic Information Engineering<br>
-                        Fudan University
+                        Multimodal Learning · 3D Vision · Vision-Language-Action
                     </p>
-                    <p class="motto">"It's only up from here."</p>
                     <div class="contact-info">
                         <a href="mailto:limitedmousenanoda@gmail.com">
                             <i class="fas fa-envelope"></i>
@@ -482,9 +553,9 @@
             <div class="nav-content">
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#publications">Publications</a></li>
-                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#awards">Honors</a></li>
                 </ul>
             </div>
         </div>
@@ -498,39 +569,15 @@
                 <h2 class="section-title">About Me</h2>
                 <div class="about-content">
                     <div class="about-text">
-                      <p>
-                        I am a master's student in Electronic Information Engineering at Fudan University, advised by
-                        <a href="https://eetchen.github.io/publications/" target="_blank">Prof. Tao Chen</a>. I received my bachelor's degree in Intelligent Science and Technology from China University of Geosciences (Wuhan), with a GPA of 92.6 / 100 (ranked 3rd of 51). I have also conducted research with
-                        <a href="http://tangchang.net" target="_blank">Prof. Chang Tang</a> (May - Oct 2024) and
-                        <a href="http://www.bozhao.me" target="_blank">Assoc. Prof. Bo Zhao</a> (Dec 2024 - May 2025).
-                      </p>
-                      <p>
-                        My interests lie at the intersection of multimodal learning, 3D vision, and vision-language-action (VLA) models.
-                      </p>
-                      <p>
-                        Rather than incremental benchmark tuning, I strive to deliver research with lasting impact. My goals are to (1) define novel tasks and establish strong baselines; (2) tackle challenges once considered intractable through innovative approaches; and (3) develop broadly generalizable frameworks that unify related tasks.
-                      </p>
-                    </div>
-                  </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience" class="section">
-                <h2 class="section-title">Experience</h2>
-                <div class="experience-container">
-                    <div class="experience-item">
-                        <div>
-                            <h3>Kuaishou</h3>
-                            <p class="experience-role">Multimodal Understanding and Applications Group, Algorithm</p>
-                        </div>
-                        <span class="experience-date">Apr 2026 - Aug 2026</span>
-                    </div>
-                    <div class="experience-item">
-                        <div>
-                            <h3>ByteDance</h3>
-                            <p class="experience-role">Lark AI, Multimodal Algorithm</p>
-                        </div>
-                        <span class="experience-date">Oct 2025 - Apr 2026</span>
+                        <p class="about-lead">
+                            I am a master's student at Fudan University, advised by
+                            <a href="https://eetchen.github.io/publications/" target="_blank">Prof. Tao Chen</a>. My research explores how multimodal systems perceive, reason about, and interact with the physical world.
+                        </p>
+                        <p>
+                            Earlier, I conducted research with
+                            <a href="http://tangchang.net" target="_blank">Prof. Chang Tang</a> and
+                            <a href="http://www.bozhao.me" target="_blank">Assoc. Prof. Bo Zhao</a>. I value work that identifies meaningful new problems, makes difficult problems tractable, and develops approaches that generalize beyond a single benchmark.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -595,14 +642,7 @@
                         </div>
 
                         <p class="pub-description">
-                            We introduce STI-Bench, a comprehensive benchmark designed to evaluate MLLMs'
-                            spatial-temporal understanding capabilities through challenging tasks including object
-                            appearance estimation,
-                            pose prediction, displacement measurement, and motion analysis. Our benchmark encompasses
-                            300+ videos and 2,000+ QA pairs across desktop, indoor, and outdoor scenarios, revealing
-                            significant challenges in current state-of-the-art models for precise distance estimation
-                            and motion
-                            analysis.
+                            STI-Bench evaluates spatial-temporal understanding in MLLMs through object appearance, pose, displacement, and motion tasks. Built on 300+ videos and 2,000+ QA pairs across diverse scenes, it exposes persistent weaknesses in precise distance estimation and motion analysis.
                         </p>
 
                         <div class="pub-links">
@@ -629,9 +669,30 @@
 
             </section>
 
+            <!-- Experience Section -->
+            <section id="experience" class="section">
+                <h2 class="section-title">Experience</h2>
+                <div class="experience-container">
+                    <div class="experience-item">
+                        <div>
+                            <h3>Kuaishou</h3>
+                            <p class="experience-role">Multimodal Understanding and Applications Group, Algorithm</p>
+                        </div>
+                        <span class="experience-date">Apr 2026 - Aug 2026</span>
+                    </div>
+                    <div class="experience-item">
+                        <div>
+                            <h3>ByteDance</h3>
+                            <p class="experience-role">Lark AI, Multimodal Algorithm</p>
+                        </div>
+                        <span class="experience-date">Oct 2025 - Apr 2026</span>
+                    </div>
+                </div>
+            </section>
+
             <!-- Awards Section -->
             <section id="awards" class="section">
-                <h2 class="section-title">Honors & Awards</h2>
+                <h2 class="section-title">Selected Honors</h2>
                 <div class="awards-container">
                     <ul class="awards-list">
                         <li>
@@ -659,37 +720,6 @@
         </div>
     </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    // Adjust for the sticky nav height if needed
-                    const navHeight = document.querySelector('.nav').offsetHeight;
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Add scroll effect to navigation
-        window.addEventListener('scroll', function () {
-            const nav = document.querySelector('.nav');
-            if (window.scrollY > 50) { // Trigger effect sooner
-                nav.style.background = 'rgba(255, 255, 255, 0.95)';
-                nav.style.backdropFilter = 'blur(10px)';
-            } else {
-                nav.style.background = 'white';
-                nav.style.backdropFilter = 'none';
-            }
-        });
-    </script>
 </body>
 
 </html>
