@@ -6,603 +6,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Yun Li's research homepage: multimodal learning, 3D vision, vision-language-action models, publications, and research collaborations.">
     <title>Yun Li | Multimodal Learning, 3D Vision, and VLA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --ink: #111111;
-            --body: #333333;
-            --muted: #6b6b6b;
-            --paper: #ffffff;
-            --surface: #ffffff;
-            --line: #d8d8d8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: 'Inter', sans-serif;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .container {
-            width: min(1320px, calc(100% - 72px));
-            margin: 0 auto;
-        }
-
-        .header {
-            background: var(--surface);
-            border-top: 1px solid var(--ink);
-            border-bottom: 1px solid var(--line);
-            padding: 48px 0 44px;
-        }
-
-        .header-content {
-            display: grid;
-            grid-template-columns: 184px minmax(0, 1fr);
-            align-items: center;
-            gap: 48px;
-        }
-
-        .profile-image {
-            width: 184px;
-            height: 214px;
-            object-fit: cover;
-            object-position: center;
-            border: 1px solid var(--line);
-            border-radius: 3px;
-        }
-
-        .header-text h1 {
-            margin-bottom: 7px;
-            font-size: 48px;
-            font-weight: 600;
-            line-height: 1.08;
-        }
-
-        .header-text .subtitle {
-            margin-bottom: 22px;
-            color: var(--body);
-            font-size: 16px;
-            line-height: 1.55;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 22px;
-        }
-
-        .contact-info a {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            border-bottom: 1px solid transparent;
-            color: var(--body);
-            font-size: 13px;
-            font-weight: 500;
-            line-height: 1.8;
-            text-decoration: none;
-            transition: border-color 160ms ease, color 160ms ease;
-        }
-
-        .contact-info a:hover {
-            border-color: var(--ink);
-            color: var(--ink);
-        }
-
-        .contact-info i {
-            width: 15px;
-            color: var(--ink);
-            text-align: center;
-        }
-
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.96);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 13px 0 11px;
-            border-bottom: 2px solid transparent;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: border-color 160ms ease, color 160ms ease;
-        }
-
-        .nav-links a:hover {
-            border-color: var(--ink);
-            color: var(--ink);
-        }
-
-        .main-content {
-            padding: 8px 0 26px;
-        }
-
-        .section {
-            display: grid;
-            grid-template-columns: 180px minmax(0, 1fr);
-            column-gap: 64px;
-            padding: 52px 0;
-            border-bottom: 1px solid var(--line);
-            scroll-margin-top: 48px;
-        }
-
-        .section-title {
-            position: relative;
-            align-self: start;
-            padding-top: 13px;
-            border-top: 1px solid var(--ink);
-            font-size: 18px;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        .about-text {
-            max-width: 940px;
-            color: var(--body);
-            font-size: 16px;
-            line-height: 1.75;
-        }
-
-        .about-text p {
-            max-width: 880px;
-            margin-bottom: 16px;
-        }
-
-        .about-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .about-text .about-lead {
-            max-width: 920px;
-            color: var(--ink);
-            font-size: 20px;
-            font-weight: 500;
-            line-height: 1.55;
-        }
-
-        .about-text a,
-        .pub-title a {
-            text-decoration-color: #8f8f8f !important;
-            text-decoration-thickness: 1px !important;
-            text-underline-offset: 3px;
-        }
-
-        .about-text a {
-            color: var(--ink);
-            font-weight: 500;
-            text-decoration-line: underline;
-        }
-
-        .about-text a:hover,
-        .pub-title a:hover {
-            color: var(--muted);
-        }
-
-        .experience-item {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 24px;
-            padding: 18px 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .experience-item:first-child {
-            padding-top: 0;
-            border-top: 0;
-        }
-
-        .experience-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .experience-item h3 {
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        .experience-role,
-        .experience-date {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .experience-role {
-            margin-top: 2px;
-        }
-
-        .experience-date {
-            padding-top: 2px;
-            white-space: nowrap;
-        }
-
-        .publication {
-            grid-column: 2;
-            display: grid;
-            grid-template-columns: 280px minmax(0, 1fr);
-            gap: 36px;
-            padding: 0 0 36px;
-        }
-
-        .publication + .publication {
-            padding-top: 36px;
-            border-top: 1px solid var(--line);
-        }
-
-        .publication:last-child {
-            padding-bottom: 0;
-        }
-
-        .pub-image {
-            display: flex;
-            width: 280px;
-            height: 172px;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            background: var(--surface);
-        }
-
-        .pub-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .pub-content {
-            min-width: 0;
-        }
-
-        .pub-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 9px;
-        }
-
-        .pub-title {
-            margin-bottom: 6px;
-            font-size: 19px;
-            font-weight: 600;
-            line-height: 1.25;
-        }
-
-        .pub-title a {
-            text-decoration-line: underline !important;
-        }
-
-        .pub-venue {
-            flex-shrink: 0;
-            padding: 3px 7px;
-            border: 1px solid var(--ink);
-            color: var(--ink);
-            font-size: 10px;
-            font-weight: 600;
-            line-height: 1.4;
-            text-transform: uppercase;
-        }
-
-        .pub-authors {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.55;
-        }
-
-        .pub-authors strong {
-            color: var(--ink);
-        }
-
-        .pub-description {
-            margin-bottom: 13px;
-            color: var(--body);
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .pub-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 18px;
-        }
-
-        .pub-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            border-bottom: 1px solid var(--ink);
-            color: var(--ink);
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 1.7;
-            text-decoration: none;
-            transition: color 160ms ease;
-        }
-
-        .pub-link:hover {
-            color: var(--muted);
-        }
-
-        .awards-list {
-            list-style: none;
-        }
-
-        .awards-list li {
-            position: relative;
-            padding: 10px 0 10px 20px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .awards-list li:first-child {
-            padding-top: 0;
-            border-top: 0;
-        }
-
-        .awards-list li::before {
-            position: absolute;
-            left: 0;
-            color: var(--ink);
-            content: '—';
-        }
-
-        .awards-list strong {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        .footer {
-            padding: 24px 0 34px;
-            color: var(--muted);
-            font-size: 11px;
-            text-align: right;
-        }
-
-        @media (max-width: 800px) {
-            .container {
-                width: min(100% - 32px, 680px);
-            }
-
-            .header {
-                padding: 36px 0 32px;
-            }
-
-            .header-content {
-                grid-template-columns: 130px minmax(0, 1fr);
-                gap: 26px;
-            }
-
-            .profile-image {
-                width: 130px;
-                height: 158px;
-            }
-
-            .header-text h1 {
-                font-size: 42px;
-            }
-
-            .section {
-                grid-template-columns: 1fr;
-                row-gap: 26px;
-                padding: 38px 0;
-            }
-
-            .publication {
-                grid-column: 1;
-                grid-template-columns: 190px minmax(0, 1fr);
-                gap: 20px;
-            }
-
-            .pub-image {
-                width: 190px;
-                height: 132px;
-            }
-
-            .pub-header {
-                display: block;
-            }
-
-            .pub-venue {
-                display: inline-block;
-                margin-top: 7px;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .header-content {
-                grid-template-columns: 92px minmax(0, 1fr);
-                align-items: start;
-                gap: 18px;
-            }
-
-            .profile-image {
-                width: 92px;
-                height: 112px;
-            }
-
-            .header-text h1 {
-                font-size: 36px;
-            }
-
-            .header-text .subtitle {
-                font-size: 13px;
-            }
-
-            .contact-info a:first-child {
-                overflow-wrap: anywhere;
-            }
-
-            .nav-content {
-                justify-content: flex-start;
-                overflow-x: auto;
-            }
-
-            .nav-links {
-                gap: 22px;
-            }
-
-            .nav-links a {
-                white-space: nowrap;
-            }
-
-            .publication {
-                grid-column: 1;
-                grid-template-columns: 1fr;
-            }
-
-            .pub-image {
-                width: 100%;
-                height: auto;
-                aspect-ratio: 16 / 9;
-            }
-
-            .experience-item {
-                grid-template-columns: 1fr;
-                gap: 3px;
-            }
-
-            .about-text .about-lead {
-                font-size: 19px;
-            }
-
-            .experience-date {
-                white-space: normal;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <img src="img/profile.jpg?v=20260827-2" alt="Yun Li" class="profile-image">
-                <div class="header-text">
-                    <h1>Yun Li</h1>
-                    <p class="subtitle">
-                        Multimodal Learning · 3D Vision · Vision-Language-Action
-                    </p>
-                    <div class="contact-info">
-                        <a href="mailto:limitedmousenanoda@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            limitedmousenanoda@gmail.com
-                        </a>
-                        <a href="https://github.com/LimitedMouse" target="_blank">
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-
-
-                        <a href="https://scholar.google.com.hk/citations?user=bgxY-nEAAAAJ" target="_blank">
-                            <i class="ai ai-google-scholar-square ai-fw"></i>
-                            Google&nbsp;Scholar
-                        </a>
-
-
-                    </div>
-                </div>
+    <header>
+        <nav class="container" aria-label="Main">
+            <a class="brand" href="#about" aria-label="Back to top">
+                <img src="img/konata.webp" width="40" height="40" alt="">
+            </a>
+            <div class="links">
+                <a href="#about">About</a>
+                <a href="#publications">Publications</a>
+                <a href="#experience">Experience</a>
+                <a href="#awards">Honors</a>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="container">
-            <div class="nav-content">
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#awards">Honors</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="container">
-            <!-- About Section -->
-            <section id="about" class="section">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p class="about-lead">
-                            I am a master's student at Fudan University, advised by
-                            <a href="https://eetchen.github.io/publications/" target="_blank">Prof. Tao Chen</a>. My research explores how multimodal systems perceive, reason about, and interact with the physical world.
-                        </p>
-                        <p>
-                            Earlier, I conducted research with
-                            <a href="http://tangchang.net" target="_blank">Prof. Chang Tang</a> and
-                            <a href="http://www.bozhao.me" target="_blank">Assoc. Prof. Bo Zhao</a>. I value work that identifies meaningful new problems, makes difficult problems tractable, and develops approaches that generalize beyond a single benchmark.
-                        </p>
-                    </div>
+    <main>
+        <section id="about">
+            <div class="container intro">
+                <h1>Yun Li</h1>
+                <p class="subtitle">Multimodal Learning &nbsp;·&nbsp; 3D Vision<span>Vision-Language-Action</span></p>
+                <img class="portrait" src="img/portrait.webp" width="640" height="779" alt="Yun Li">
+                <div class="bio">
+                    <p class="about-lead">
+                        I am a master's student at Fudan University, advised by
+                        <a href="https://eetchen.github.io/publications/" target="_blank">Prof. Tao Chen</a>. My research explores how multimodal systems perceive, reason about, and interact with the physical world.
+                    </p>
+                    <p>
+                        Earlier, I conducted research with
+                        <a href="http://tangchang.net" target="_blank">Prof. Chang Tang</a> and
+                        <a href="http://www.bozhao.me" target="_blank">Assoc. Prof. Bo Zhao</a>. I value work that identifies meaningful new problems, makes difficult problems tractable, and develops approaches that generalize beyond a single benchmark.
+                    </p>
                 </div>
-            </section>
+                <div class="contact-info">
+                    <a href="mailto:limitedmousenanoda@gmail.com">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg>
+                        limitedmousenanoda@gmail.com
+                    </a>
+                    <a href="https://github.com/LimitedMouse" target="_blank">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2 M15 22v-4a4 4 0 0 0-1-3c4-.5 7-2 7-7 0-1.4-.5-2.5-1.5-3.5.3-1 .3-2 0-3-2 0-3.5 1-4.3 1.6a13 13 0 0 0-6.4 0C8 2.5 6.5 1.5 4.5 1.5c-.3 1-.3 2 0 3C3.5 5.5 3 6.6 3 8c0 5 3 6.5 7 7a4 4 0 0 0-1 3"/></svg>
+                        GitHub
+                    </a>
+                    <a href="https://scholar.google.com.hk/citations?user=bgxY-nEAAAAJ" target="_blank">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9l11-6 11 6-11 6z M5 12v5q7 6 14 0v-5 M22 10v7"/></svg>
+                        Google&nbsp;Scholar
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <div class="container">
             <!-- Publications Section -->
             <section id="publications" class="section">
                 <h2 class="section-title">Publications</h2>
 
                 <div class="publication">
                     <div class="pub-image">
-                        <img src="img/generative-embedding-benchmark-overview.png"
+                        <img src="img/geb.webp" width="960" height="528"
                             alt="Generative Embedding Benchmark Overview">
                     </div>
                     <div class="pub-content">
                         <div class="pub-header">
+                            <div class="pub-venue">arXiv 2026</div>
                             <div>
                                 <h3 class="pub-title">
-                                    <a href="https://arxiv.org/abs/2608.06972" target="_blank" style="color: inherit; text-decoration: none;">
+                                    <a href="https://arxiv.org/abs/2608.06972" target="_blank">
                                         Generative Embedding Benchmark: How Much Information Survives in a Dense Embedding?
                                     </a>
                                 </h3>
                                 <p class="pub-authors"><strong>Yun Li</strong>, Biao Yang, Peixi Wu, Yunhao Zhou,
                                     Mingzhou Jiang, Wei Yuan, Fan Yang, Wenwu Ou</p>
                             </div>
-                            <div class="pub-venue">arXiv 2026</div>
                         </div>
 
                         <p class="pub-description">
@@ -611,11 +88,11 @@
 
                         <div class="pub-links">
                             <a href="https://arxiv.org/abs/2608.06972" class="pub-link" target="_blank">
-                                <i class="fas fa-file-pdf"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6 M9 16h5"/></svg>
                                 Paper
                             </a>
                             <a href="https://github.com/LimitedMouse/Generative-Embedding-Benchmark" class="pub-link" target="_blank">
-                                <i class="fab fa-github"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2 M15 22v-4a4 4 0 0 0-1-3c4-.5 7-2 7-7 0-1.4-.5-2.5-1.5-3.5.3-1 .3-2 0-3-2 0-3.5 1-4.3 1.6a13 13 0 0 0-6.4 0C8 2.5 6.5 1.5 4.5 1.5c-.3 1-.3 2 0 3C3.5 5.5 3 6.6 3 8c0 5 3 6.5 7 7a4 4 0 0 0-1 3"/></svg>
                                 Code
                             </a>
                         </div>
@@ -624,21 +101,21 @@
 
                 <div class="publication">
                     <div class="pub-image">
-                        <img src="img/sti-bench-cover.png"
+                        <img src="img/sti.webp" width="960" height="498" loading="lazy"
                             alt="STI-Bench Overview">
                     </div>
                     <div class="pub-content">
                         <div class="pub-header">
+                            <div class="pub-venue">ICCV 2025</div>
                             <div>
                                 <h3 class="pub-title">
-                                    <a href="https://mint-sjtu.github.io/STI-Bench.io/" target="_blank" style="color: inherit; text-decoration: none;">
+                                    <a href="https://mint-sjtu.github.io/STI-Bench.io/" target="_blank">
                                         STI-Bench: Are MLLMs Ready for Precise Spatial-Temporal World Understanding?
                                     </a>
                                 </h3>
                                 <p class="pub-authors"><strong>Yun Li</strong>, Yiming Zhang, Tao Lin, XiangRui Liu,
                                     Wenxiao Cai, Zheng Liu, Bo Zhao</p>
                             </div>
-                            <div class="pub-venue">ICCV 2025</div>
                         </div>
 
                         <p class="pub-description">
@@ -647,20 +124,20 @@
 
                         <div class="pub-links">
                             <a href="https://mint-sjtu.github.io/STI-Bench.io/" class="pub-link" target="_blank">
-                                <i class="fas fa-globe"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20"/></svg>
                                 Project
                             </a>
                             <a href="https://arxiv.org/abs/2503.23765" class="pub-link" target="_blank">
-                                <i class="fas fa-file-pdf"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6 M9 16h5"/></svg>
                                 Paper
                             </a>
                             <a href="https://github.com/MINT-SJTU/STI-Bench" class="pub-link" target="_blank">
-                                <i class="fab fa-github"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2 M15 22v-4a4 4 0 0 0-1-3c4-.5 7-2 7-7 0-1.4-.5-2.5-1.5-3.5.3-1 .3-2 0-3-2 0-3.5 1-4.3 1.6a13 13 0 0 0-6.4 0C8 2.5 6.5 1.5 4.5 1.5c-.3 1-.3 2 0 3C3.5 5.5 3 6.6 3 8c0 5 3 6.5 7 7a4 4 0 0 0-1 3"/></svg>
                                 Code
                             </a>
                             <a href="https://huggingface.co/datasets/MINT-SJTU/STI-Bench" class="pub-link"
                                 target="_blank">
-                                <i class="fas fa-database"></i>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0"/></svg>
                                 Dataset
                             </a>
                         </div>
@@ -675,17 +152,24 @@
                 <div class="experience-container">
                     <div class="experience-item">
                         <div>
+                            <h3>TeleAI, China Telecom</h3>
+                            <p class="experience-role">Embodied Intelligence Center, Intern</p>
+                        </div>
+                        <span class="experience-date">Aug 2026 &ndash; Present</span>
+                    </div>
+                    <div class="experience-item">
+                        <div>
                             <h3>Kuaishou</h3>
                             <p class="experience-role">Multimodal Understanding and Applications Group, Algorithm</p>
                         </div>
-                        <span class="experience-date">Apr 2026 - Aug 2026</span>
+                        <span class="experience-date">Apr 2026 &ndash; Aug 2026</span>
                     </div>
                     <div class="experience-item">
                         <div>
                             <h3>ByteDance</h3>
                             <p class="experience-role">Lark AI, Multimodal Algorithm</p>
                         </div>
-                        <span class="experience-date">Oct 2025 - Apr 2026</span>
+                        <span class="experience-date">Oct 2025 &ndash; Apr 2026</span>
                     </div>
                 </div>
             </section>
@@ -696,13 +180,16 @@
                 <div class="awards-container">
                     <ul class="awards-list">
                         <li>
-                            <strong>National First Prize, China Undergraduate Mathematical Contest in Modeling</strong> (2024)
+                            <strong>National First Prize, China Undergraduate Mathematical Contest in Modeling</strong>
+                            <span>2024</span>
                         </li>
                         <li>
-                            <strong>National Third Prize, China Engineering Robot Contest</strong> (2023)
+                            <strong>National Third Prize, China Engineering Robot Contest</strong>
+                            <span>2023</span>
                         </li>
                         <li>
-                            <strong>National Endeavor Scholarship</strong> (2023 - 2025)
+                            <strong>National Endeavor Scholarship</strong>
+                            <span>2023 &ndash; 2025</span>
                         </li>
                     </ul>
                 </div>
